@@ -1,0 +1,39 @@
+name: Share a rejection or failure
+description: Something that Apple rejected, refused or silently broke
+labels: [case]
+body:
+  - type: markdown
+    attributes:
+      value: Please remove app names, account details, passwords and keys before you post.
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome
+      options: [Rejected, Upload refused, Submission blocked, After release, Caught early]
+    validations: { required: true }
+  - type: input
+    id: rule
+    attributes:
+      label: Guideline number or error code
+      placeholder: 5.1.1(v) or ITMS-90474
+    validations: { required: true }
+  - type: input
+    id: when
+    attributes:
+      label: Month and year
+      placeholder: 2026-12
+  - type: textarea
+    id: seen
+    attributes:
+      label: What did Apple or App Store Connect report?
+      description: Summarize it in your own words.
+    validations: { required: true }
+  - type: textarea
+    id: cause
+    attributes:
+      label: What was the cause?
+      description: Say so if you are guessing.
+  - type: textarea
+    id: fix
+    attributes:
+      label: What fixed it?

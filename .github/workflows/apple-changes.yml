@@ -1,0 +1,32 @@
+name: Apple changes
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare Apple's pages with the last reviewed state
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          code=0
+          python3 tools/check_apple.py > changes.md || code=$?
+          cat changes.md
+          if [ "$code" -eq 0 ]; then exit 0; fi
+          if [ "$code" -ne 1 ]; then exit "$code"; fi
+          title="Apple changed its requirements"
+          number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file changes.md
+          else
+            gh issue create --title "$title" --body-file changes.md
+          fi

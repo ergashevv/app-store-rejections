@@ -1,0 +1,12 @@
+{
+  "name": "app-store-rejections",
+  "description": "Check your iOS app against Apple's current rules and real rejections, before Apple does.",
+  "owner": { "name": "edevzi", "url": "https://github.com/ergashevv" },
+  "plugins": [
+    {
+      "name": "app-store-rejections",
+      "source": "./",
+      "description": "Check an iOS app against Apple's dated App Store requirements and real rejection cases, and diagnose rejections."
+    }
+  ]
+}

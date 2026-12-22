@@ -1,0 +1,10 @@
+{
+  "name": "app-store-rejections",
+  "description": "Check an iOS app against Apple's dated App Store requirements and real rejection cases, and diagnose rejections.",
+  "version": "0.1.0",
+  "author": { "name": "edevzi", "url": "https://github.com/ergashevv" },
+  "homepage": "https://github.com/ergashevv/app-store-rejections",
+  "repository": "https://github.com/ergashevv/app-store-rejections",
+  "license": "MIT",
+  "keywords": ["app-store", "app-review", "ios", "rejection", "testflight", "app-store-connect"]
+}
